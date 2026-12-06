@@ -69,7 +69,7 @@ function Home() {
             <div className="d-grid gap-2 mt-4">
                 <Link to="/create">
                     <Button variant="success" size="lg">
-                        Create New Item
+                        Create New Account
                     </Button>
                 </Link>
             </div>
