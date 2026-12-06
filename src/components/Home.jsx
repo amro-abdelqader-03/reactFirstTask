@@ -47,7 +47,7 @@ function Home() {
                                 <td>
                                     <Link to={`/edit/${item.id}`}>
                                         <Button
-                                            onClick={() => setID(item.id, item.customerName, item.accountNumber)}
+                                            onClick={() => setID(item.id, item.customerName, item.accountNumber, item.accountType)}
                                             variant="info"
                                             className="me-2"
                                         >
