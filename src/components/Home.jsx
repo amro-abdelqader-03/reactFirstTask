@@ -8,10 +8,11 @@ function Home() {
     let history = useNavigate();
 
     // Function to set the ID, Name, and Value in local storage
-    function setID(id, name, value) {
+    function setID(id, customerName, accountNumber, accountType) {
         localStorage.setItem("id", id);
-        localStorage.setItem("Name", name);
-        localStorage.setItem("Value", value);
+        localStorage.setItem("customerName", customerName);
+        localStorage.setItem("accountNumber", accountNumber);
+        localStorage.setItem("accountType", accountType);
     }
     // Function to delete an entry
     function deleted(id) {
@@ -26,12 +27,13 @@ function Home() {
 
     return (
         <div style={{ margin: "2rem" }}>
-            <h1 className="text-center mb-4">Item Management</h1>
+            <h1 className="text-center mb-4">Account Management</h1>
             <Table striped bordered hover responsive className="shadow-sm">
                 <thead className="thead-dark">
                     <tr>
-                        <th>Name</th>
-                        <th>Value</th>
+                        <th>customerName</th>
+                        <th>accountNumber</th>
+                        <th>accountType</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -39,12 +41,13 @@ function Home() {
                     {array.map((item, index) => {
                         return (
                             <tr key={index}>
-                                <td>{item.name}</td>
-                                <td>{item.value}</td>
+                                <td>{item.customerName}</td>
+                                <td>{item.accountNumber}</td>
+                                <td>{item.accountType}</td>
                                 <td>
                                     <Link to={`/edit/${item.id}`}>
                                         <Button
-                                            onClick={() => setID(item.id, item.name, item.value)}
+                                            onClick={() => setID(item.id, item.customerName, item.accountNumber)}
                                             variant="info"
                                             className="me-2"
                                         >

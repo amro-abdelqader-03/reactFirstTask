@@ -7,23 +7,25 @@ import { useNavigate, Link } from 'react-router-dom';
 
 function Create() {
     // state variables for name and value
-    const [name, setName] = useState('');
-    const [value, setValue] = useState('');
+    const [customerName, setCustomerName] = useState('');
+    const [accountNumber, setAccountNumber] = useState('');
+    const [accountType, setAccountType] = useState('');
 
     // useNavigate hook to navigate to different routes
     let history = useNavigate();
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (name.trim() === '' || value.trim() === '') {
+        if (customerName.trim() === '' || accountNumber.trim() === '') {
             alert('Please fill in both fields');
             return;
         }
         // create a new item with a unique id, name, and value
         const newItem = {
             id: uuid(),
-            name: name.toLocaleLowerCase(),
-            value: value
+            customerName: customerName.toLocaleLowerCase(),
+            accountNumber: accountNumber,
+            accountType: accountType
         };
         // add the new item to the array
         array.push(newItem);
@@ -45,10 +47,10 @@ function Create() {
                 >
                     <Form.Control
                         onChange={(e) =>
-                            setName(e.target.value)
+                            setCustomerName(e.target.value)
                         }
                         type="text"
-                        placeholder="Enter Name"
+                        placeholder="Enter Customer Name"
                         required
                     />
                 </Form.Group>
@@ -57,14 +59,28 @@ function Create() {
                     a setage using usestate*/}
                 <Form.Group
                     className="mb-3"
-                    controlId="formBasicValue"
+                    controlId="formBasicAccountNumber"
                 >
                     <Form.Control
                         onChange={(e) =>
-                            setValue(e.target.value)
+                            setAccountNumber(e.target.value)
                         }
                         type="number"
-                        placeholder="Value"
+                        placeholder="Enter Account Number"
+                        required
+                    />
+                </Form.Group>
+
+                <Form.Group
+                    className="mb-3"
+                    controlId="formBasicAccountType"
+                >
+                    <Form.Control
+                        onChange={(e) =>
+                            setAccountType(e.target.value)
+                        }
+                        type="text"
+                        placeholder="Enter Account Type"
                         required
                     />
                 </Form.Group>

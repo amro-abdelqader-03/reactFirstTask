@@ -8,43 +8,54 @@ function Edit() {
     const { id } = useParams();
     const navigate = useNavigate();
 
-    function updated(id, name, value) {
+    function updated(id, customerName, accountNumber, accountType) {
         let index = array.findIndex(item => item.id === id);
         if (index !== -1) {
-            array[index] = { id, name, value };
+            array[index] = { id, customerName, accountNumber, accountType };
             navigate("/");   
         }
     }
 
     return (
         <div style={{ margin: "2rem" }}>
-            <h1 className="text-center mb-4">Edit Item</h1>
+            <h1 className="text-center mb-4">Edit Account</h1>
 
             <Form>
-                <Form.Group className="mb-3" controlId="formName">
-                    <Form.Label>Name</Form.Label>
+                <Form.Group className="mb-3" controlId="formCustomerName">
+                    <Form.Label>customerName</Form.Label>
                     <Form.Control
                         type="text"
-                        placeholder="Enter name"
-                        defaultValue={localStorage.getItem("Name") || ""}
+                        placeholder="Enter customer name"
+                        defaultValue={localStorage.getItem("customerName") || ""}
                     />
                 </Form.Group>
 
-                <Form.Group className="mb-3" controlId="formValue">
-                    <Form.Label>Value</Form.Label>
+                <Form.Group className="mb-3" controlId="formAccountNumber">
+                    <Form.Label>accountNumber</Form.Label>
                     <Form.Control
                         type="text"
-                        placeholder="Enter value"
-                        defaultValue={localStorage.getItem("Value") || ""}
+                        placeholder="Enter account number"
+                        defaultValue={localStorage.getItem("accountNumber") || ""}
                     />
                 </Form.Group>
+
+                <Form.Group className="mb-3" controlId="formAccountType">
+                    <Form.Label>accountType</Form.Label>
+                    <Form.Control
+                        type="text"
+                        placeholder="Enter account type"
+                        defaultValue={localStorage.getItem("accountType") || ""}
+                    />
+                </Form.Group>
+
 
                 <Button
                     variant="primary"
                     onClick={() => updated(
                         id,
-                        document.getElementById("formName").value,
-                        document.getElementById("formValue").value
+                        document.getElementById("formCustomerName").value,
+                        document.getElementById("formAccountNumber").value,
+                        document.getElementById("formAccountType").value
                     )}
                 >
                     Update

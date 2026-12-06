@@ -2,20 +2,18 @@
 
 const array = [
     {
-        id: "1",
-        name: 'Item 1',
-        value: 'Value 1'
+        id: 1,
+        customerName: "Israa Othman",
+        accountNumber: "123456",
+        accountType: "Savings"
     },
     {
-        id: "2",
-        name: 'Item 2',
-        value: 'Value 2'
-    },
-    {
-        id: "3",
-        name: 'Item 3',
-        value: 'Value 3'
+        id: 2,
+        customerName: "Ahmad Zahran",
+        accountNumber: "987654",
+        accountType: "Student accounts"
     }
 ]
+
 
 export default array;
